@@ -1,398 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vivek Aluminium Fabricator | Precision Aluminium Solutions</title>
-  <meta name="description" content="Vivek Aluminium Fabricator - Expert aluminium windows, doors, partitions, railings, custom fabrication and more. Get a free quote today.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivek Aluminun Fabricator | Aluminium &amp; Glass Works</title>
+<meta name="claude:search" content="Website for Vivek Aluminun Fabricator, an aluminium fabrication and glass works business in India. Browse 19 services such as sliding windows, glass partitions, shower cubicles, LED mirrors, UPVC doors, ACP and structural glazing, then request a quote by email. Cream and frosted-glass look, similar to a modern fabrication studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --cream:#FBF8F1; --cream2:#F3EEE2; --ink:#22303A; --mute:#5E6B74;
+  --alu:#7F93A0; --teal:#1E6A78; --teal-d:#154E59; --glass:rgba(255,255,255,.55);
+  --edge:rgba(255,255,255,.85); --line:rgba(34,48,58,.12);
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);height:auto}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(60vw 40vw at 85% -5%,#E4EEF0 0,transparent 60%),radial-gradient(50vw 40vw at -5% 40%,#F6E9D3 0,transparent 60%)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid var(--edge);box-shadow:0 10px 30px rgba(34,48,58,.08),inset 0 1px 0 #fff}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:10px auto 0;max-width:1120px;border-radius:999px;
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;width:calc(100% - 24px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:19;background:var(--cream)}
+.brand{font-family:var(--head);font-weight:700;text-decoration:none;font-size:1.05rem}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{text-decoration:none;font-weight:500;color:var(--mute);font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.btn{font:600 .95rem var(--body);border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--teal);color:#fff;
+  box-shadow:0 6px 16px rgba(30,106,120,.28);transition:transform .2s,background .2s}
+.btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn.ghost{background:var(--glass);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.hero p{font-size:1.1rem;color:var(--mute);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.trust span{border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500}
+/* animated sliding window */
+.frame{position:relative;aspect-ratio:1/.95;border-radius:22px;padding:14px;background:linear-gradient(145deg,#C9D3D9,#8EA0AB 55%,#B8C5CC);
+  box-shadow:0 30px 60px rgba(34,48,58,.18),inset 0 2px 0 rgba(255,255,255,.7)}
+.view{position:absolute;inset:14px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#CFE6EC 0%,#F8EBD5 100%)}
+.sun{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#FFF3D1;right:18%;top:14%;box-shadow:0 0 60px 20px rgba(255,236,190,.7);animation:sun 9s ease-in-out infinite alternate}
+.hill{position:absolute;bottom:0;left:-10%;width:120%;height:34%;background:#B9CFC9;border-radius:50% 50% 0 0}
+.hill.b{height:22%;background:#9DBDB6;left:-30%}
+.pane{position:absolute;top:0;bottom:0;width:52%;background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(255,255,255,.4));
+  border:6px solid #A3B2BB;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.pane::after{content:"";position:absolute;top:-20%;left:-60%;width:30%;height:140%;background:rgba(255,255,255,.55);transform:rotate(18deg);filter:blur(6px);animation:shine 6s ease-in-out infinite}
+.pane.l{left:0;animation:slideL 8s ease-in-out infinite}
+.pane.r{right:0;animation:slideR 8s ease-in-out infinite}
+@keyframes slideL{0%,15%{transform:translateX(0)}50%,70%{transform:translateX(-34%)}100%{transform:translateX(0)}}
+@keyframes slideR{0%,15%{transform:translateX(0)}50%,70%{transform:translateX(0)}100%{transform:translateX(0)}}
+@keyframes shine{0%,40%{left:-60%}80%,100%{left:140%}}
+@keyframes sun{to{transform:translateY(10px)}}
+.tag{position:absolute;left:-14px;bottom:26px;border-radius:16px;padding:10px 16px;font-size:.85rem;font-weight:600}
+section{padding:56px 0}
+.sec-h{max-width:640px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.sec-h p{color:var(--mute);margin:10px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{font:500 .9rem var(--body);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(34,48,58,.13),inset 0 1px 0 #fff}
+.card svg{width:34px;height:34px;stroke:var(--teal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.12rem}
+.card p{margin:0;color:var(--mute);font-size:.94rem;flex:1}
+.card button{align-self:flex-start;background:none;border:0;padding:0;font:600 .92rem var(--body);color:var(--teal);cursor:pointer}
+.card button:hover{text-decoration:underline}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{border-radius:20px;padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font:700 1.3rem var(--head);color:var(--teal);display:block;margin-bottom:6px}
+.step p{margin:6px 0 0;color:var(--mute);font-size:.94rem}
+.band{border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(1.5rem,3vw,2.1rem);max-width:18em}
+footer{padding:36px 0 44px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);margin-top:30px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* dialog */
+dialog{border:0;padding:0;background:transparent;max-width:520px;width:calc(100% - 28px);color:var(--ink)}
+dialog::backdrop{background:rgba(34,48,58,.35);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.sheet{border-radius:26px;padding:26px;background:rgba(255,253,248,.82)}
+.sheet h2{font-size:1.5rem}
+.sheet .x{float:right;border:0;background:var(--cream2);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 5px}
+input,select,textarea{width:100%;font:400 1rem var(--body);padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;text-align:center;padding:14px 0}
+.ok.show{display:block}
+.note{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .nav nav a{display:none}
+  .tag{left:8px}
+  .row{grid-template-columns:1fr}
+  .band{padding:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="logo">
-        <div class="logo-3d">
-          <div class="logo-cube">
-            <div class="face front"></div>
-            <div class="face back"></div>
-            <div class="face right"></div>
-            <div class="face left"></div>
-            <div class="face top"></div>
-            <div class="face bottom"></div>
-          </div>
-        </div>
-        <div class="logo-text-wrap">
-          <span class="logo-text">Vivek Aluminium</span>
-          <span class="logo-sub">Fabricator</span>
-        </div>
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact" class="nav-cta">Get Quote</a></li>
-      </ul>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+<header class="nav glass">
+  <a class="brand" href="#top">Vivek Aluminun Fabricator</a>
+  <nav><a href="#services">Services</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    <button class="btn" data-quote="">Get a quote</button></nav>
+</header>
 
-  <!-- Hero Section with 3D Canvas -->
-  <section id="home" class="hero">
-    <canvas id="heroCanvas"></canvas>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <p class="hero-tag">Precision • Strength • Elegance</p>
-      <h1 class="hero-title">
-        <span class="title-line">Vivek Aluminium</span>
-        <span class="title-line accent">Fabricator</span>
-      </h1>
-      <p class="hero-subtitle">Crafting premium aluminium windows, doors, partitions & custom solutions that define modern architecture.</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">Request a Quote</a>
-        <a href="#services" class="btn btn-outline">Our Services</a>
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Aluminium and glass work, made to fit your space.</h1>
+      <p>Windows, doors, partitions, railings, mirrors and more. Tell us what you need, we measure, make and install it. You get a clear quote on email.</p>
+      <div class="cta">
+        <button class="btn" data-quote="">Get a free quote</button>
+        <a class="btn ghost" href="#services" style="text-decoration:none">See all 19 services</a>
+      </div>
+      <div class="trust">
+        <span class="glass">Homes</span><span class="glass">Offices</span><span class="glass">Shops</span><span class="glass">Buildings</span>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <span>Scroll</span>
-      <div class="mouse"></div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="section about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Who We Are</span>
-        <h2 class="section-title">About Vivek Aluminium Fabricator</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-content">
-          <p class="lead">We are a specialized aluminium fabrication company dedicated to delivering high-precision, durable, and aesthetically superior aluminium solutions for residential, commercial, and industrial projects.</p>
-          <p>From sleek sliding doors and energy-efficient windows to robust structural partitions and elegant railings, every product is engineered with attention to detail, using quality aluminium alloys and modern fabrication techniques.</p>
-          <div class="stats">
-            <div class="stat">
-              <span class="stat-number" data-count="500">0</span>+
-              <span class="stat-label">Projects Completed</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number" data-count="12">0</span>+
-              <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number" data-count="98">0</span>%
-              <span class="stat-label">Client Satisfaction</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-visual">
-          <div class="about-card">
-            <div class="card-glow"></div>
-            <h3>Why Choose Us</h3>
-            <ul>
-              <li>Precision CNC & manual fabrication</li>
-              <li>Premium alloys & finishes (anodized / powder coated)</li>
-              <li>Custom designs tailored to your space</li>
-              <li>Timely delivery & professional installation</li>
-              <li>Competitive pricing with transparent quotes</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services" class="section services">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">What We Offer</span>
-        <h2 class="section-title">Products & Services</h2>
-        <p class="section-desc">Comprehensive aluminium fabrication solutions for every architectural need.</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card" data-tilt>
-          <div class="service-icon">🪟</div>
-          <h3>Aluminium Windows</h3>
-          <p>Sliding, casement, fixed & tilt-turn windows with thermal break options for energy efficiency and modern aesthetics.</p>
-        </div>
-        <div class="service-card" data-tilt>
-          <div class="service-icon">🚪</div>
-          <h3>Doors & Entrances</h3>
-          <p>Sliding doors, hinged doors, bifold systems and automatic entrances designed for strength, security and style.</p>
-        </div>
-        <div class="service-card" data-tilt>
-          <div class="service-icon">🏢</div>
-          <h3>Partitions & Glazing</h3>
-          <p>Office partitions, glass facades, curtain walls and shop fronts that maximize light and create open spaces.</p>
-        </div>
-        <div class="service-card" data-tilt>
-          <div class="service-icon">🛡️</div>
-          <h3>Railings & Balustrades</h3>
-          <p>Stair railings, balcony balustrades and handrails combining safety with contemporary aluminium design.</p>
-        </div>
-        <div class="service-card" data-tilt>
-          <div class="service-icon">⚙️</div>
-          <h3>Custom Fabrication</h3>
-          <p>Bespoke aluminium structures, frames, enclosures, signage supports and specialized industrial components.</p>
-        </div>
-        <div class="service-card" data-tilt>
-          <div class="service-icon">✨</div>
-          <h3>Finishing Services</h3>
-          <p>Anodizing, powder coating in any RAL colour, polishing and surface treatments for lasting protection and beauty.</p>
-        </div>
-      </div>
-
-      <div class="related-services">
-        <h3>Related Work & Additional Services</h3>
-        <div class="related-tags">
-          <span>CNC Machining</span>
-          <span>Welding (MIG / TIG)</span>
-          <span>Cutting & Bending</span>
-          <span>Assembly & Installation</span>
-          <span>Maintenance & Repair</span>
-          <span>Site Measurement</span>
-          <span>Design Consultation</span>
-          <span>Retrofitting</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery Section -->
-  <section id="gallery" class="section gallery">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Our Work</span>
-        <h2 class="section-title">Project Gallery</h2>
-        <p class="section-desc">A glimpse of completed aluminium fabrication projects.</p>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item" data-category="windows">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
-            <div class="gallery-placeholder">
-              <span>🪟</span>
-              <p>Modern Sliding Windows</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Residential Sliding Windows</h4>
-            <p>Thermal break aluminium system</p>
-          </div>
-        </div>
-        <div class="gallery-item" data-category="doors">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #0f0f0f 0%, #1c1c1c 50%, #2d2d2d 100%);">
-            <div class="gallery-placeholder">
-              <span>🚪</span>
-              <p>Bifold Door System</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Commercial Bifold Doors</h4>
-            <p>Wide opening aluminium bifolds</p>
-          </div>
-        </div>
-        <div class="gallery-item" data-category="partitions">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #1b1b1b 0%, #2c3e50 50%, #34495e 100%);">
-            <div class="gallery-placeholder">
-              <span>🏢</span>
-              <p>Office Partitions</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Glass Office Partitions</h4>
-            <p>Framed aluminium partition system</p>
-          </div>
-        </div>
-        <div class="gallery-item" data-category="railings">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #111 0%, #222 50%, #333 100%);">
-            <div class="gallery-placeholder">
-              <span>🛡️</span>
-              <p>Balcony Railings</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Modern Balustrades</h4>
-            <p>Minimalist aluminium railings</p>
-          </div>
-        </div>
-        <div class="gallery-item" data-category="custom">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);">
-            <div class="gallery-placeholder">
-              <span>⚙️</span>
-              <p>Custom Structure</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Custom Canopy Frame</h4>
-            <p>Bespoke aluminium fabrication</p>
-          </div>
-        </div>
-        <div class="gallery-item" data-category="facade">
-          <div class="gallery-img" style="background: linear-gradient(135deg, #0d0d0d 0%, #1f1f1f 50%, #2f2f2f 100%);">
-            <div class="gallery-placeholder">
-              <span>✨</span>
-              <p>Shop Front Glazing</p>
-            </div>
-          </div>
-          <div class="gallery-overlay">
-            <h4>Retail Shop Front</h4>
-            <p>Full aluminium curtain wall</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / Enquiry Section -->
-  <section id="contact" class="section contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Get In Touch</span>
-        <h2 class="section-title">Request a Quote or Enquiry</h2>
-        <p class="section-desc">Tell us about your project. We’ll respond with a tailored solution and competitive quote.</p>
-      </div>
-      <div class="contact-wrapper">
-        <div class="contact-info">
-          <div class="info-card">
-            <h3>Contact Details</h3>
-            <div class="info-item">
-              <span class="info-icon">📍</span>
-              <div>
-                <strong>Address</strong>
-                <p>Your City Industrial Area, [City], India</p>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">📞</span>
-              <div>
-                <strong>Phone</strong>
-                <p>+91 XXXXX XXXXX</p>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">✉️</span>
-              <div>
-                <strong>Email</strong>
-                <p>info@vivekaluminium.com</p>
-              </div>
-            </div>
-            <div class="info-item">
-              <span class="info-icon">🕒</span>
-              <div>
-                <strong>Working Hours</strong>
-                <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <form class="enquiry-form" id="enquiryForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Full Name *</label>
-              <input type="text" id="name" name="name" required placeholder="Your name">
-            </div>
-            <div class="form-group">
-              <label for="phone">Phone *</label>
-              <input type="tel" id="phone" name="phone" required placeholder="+91">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com">
-            </div>
-            <div class="form-group">
-              <label for="service">Service Interested In</label>
-              <select id="service" name="service">
-                <option value="">Select a service</option>
-                <option value="windows">Aluminium Windows</option>
-                <option value="doors">Doors & Entrances</option>
-                <option value="partitions">Partitions & Glazing</option>
-                <option value="railings">Railings & Balustrades</option>
-                <option value="custom">Custom Fabrication</option>
-                <option value="finishing">Finishing Services</option>
-                <option value="other">Other / Multiple</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="message">Project Details / Enquiry *</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Describe your requirements, dimensions, location, timeline..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">
-            <span class="btn-text">Submit Enquiry</span>
-            <span class="btn-loader" hidden>Sending...</span>
-          </button>
-          <p class="form-note">We respect your privacy. Your details are only used to respond to this enquiry.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a href="#home" class="logo">
-            <div class="logo-3d">
-              <div class="logo-cube">
-                <div class="face front"></div>
-                <div class="face back"></div>
-                <div class="face right"></div>
-                <div class="face left"></div>
-                <div class="face top"></div>
-                <div class="face bottom"></div>
-              </div>
-            </div>
-            <div class="logo-text-wrap">
-              <span class="logo-text">Vivek Aluminium</span>
-              <span class="logo-sub">Fabricator</span>
-            </div>
-          </a>
-          <p>Precision aluminium fabrication for modern architecture.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Quick Links</h4>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-services">
-          <h4>Services</h4>
-          <a href="#services">Windows</a>
-          <a href="#services">Doors</a>
-          <a href="#services">Partitions</a>
-          <a href="#services">Custom Work</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 Vivek Aluminium Fabricator. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Success Modal -->
-  <div class="modal" id="successModal" hidden>
-    <div class="modal-content">
-      <div class="modal-icon">✓</div>
-      <h3>Enquiry Submitted!</h3>
-      <p>Thank you for contacting Vivek Aluminium Fabricator. We will get back to you shortly with a quote or further details.</p>
-      <button class="btn btn-primary" id="closeModal">Close</button>
+    <div style="position:relative" aria-hidden="true">
+      <div class="frame"><div class="view"><div class="sun"></div><div class="hill b"></div><div class="hill"></div>
+        <div class="pane l"></div><div class="pane r"></div></div></div>
+      <div class="tag glass">Smooth sliding, clean finish</div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <section id="services">
+    <div class="sec-h"><h2>What we make and fit</h2>
+      <p>Pick a service to ask for a quote. Not sure which one you need? Choose “Not sure” in the form and describe your space.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter services"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="process">
+    <div class="sec-h"><h2>How your work goes</h2></div>
+    <div class="steps">
+      <div class="step glass"><h3>Tell us</h3><p>Send your requirement using the quote form. Photos and rough sizes help.</p></div>
+      <div class="step glass"><h3>We measure</h3><p>We visit, measure the space and suggest the right system and finish.</p></div>
+      <div class="step glass"><h3>You approve</h3><p>You receive a clear quote by email. Work starts after you say yes.</p></div>
+      <div class="step glass"><h3>We install</h3><p>Fabrication, fitting and clean-up, handed over ready to use.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="band glass">
+      <h2>Have a project or a question about glass or aluminium work?</h2>
+      <button class="btn" data-quote="">Write to us</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Vivek Aluminun Fabricator · vivekaluminunfabricators.in</span>
+  <span>Aluminium fabrication &amp; all kinds of glass works</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="sheet glass">
+    <button class="x" type="button" id="close" aria-label="Close">×</button>
+    <div id="formWrap">
+      <h2 id="dt">Request a quote</h2>
+      <p class="note" style="margin-top:6px">Tell us what you need. We reply with a quote on email or phone.</p>
+      <label for="nm">Your name</label><input id="nm" autocomplete="name">
+      <div class="row">
+        <div><label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel"></div>
+        <div><label for="em">Your email</label><input id="em" type="email" autocomplete="email"></div>
+      </div>
+      <label for="sv">Service</label><select id="sv"></select>
+      <label for="ms">Your requirement</label>
+      <textarea id="ms" placeholder="Example: 2 sliding windows, each about 4 ft by 5 ft, in the bedroom."></textarea>
+      <p class="note" id="err" role="alert" style="color:#9B2C2C"></p>
+      <div class="cta" style="margin-top:16px"><button class="btn" id="send" type="button">Send by email</button></div>
+      <p class="note">This opens your email app with the message ready to send.</p>
+    </div>
+    <div class="ok" id="ok"><h2>Your email is ready</h2>
+      <p>Press send in your email app and we will get back to you. If nothing opened, write to <b id="mailShow"></b>.</p>
+      <button class="btn" type="button" id="done">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+const TO="vivekaluminunfabricators@gmail.com"; // change to the business email
+const I={
+ win:'<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M12 5v14M7 12h2"/>',
+ door:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M15 12h.01"/>',
+ part:'<path d="M4 20V5h16v15M12 5v15M4 12h16"/>',
+ ceil:'<path d="M3 8h18M3 8l3 4h12l3-4M9 12v4M15 12v4"/>',
+ rail:'<path d="M3 8h18M6 8v12M12 8v12M18 8v12M3 20h18"/>',
+ glass:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8l4-3M9 14l7-6"/>',
+ shower:'<path d="M5 21V4h9M14 4a4 4 0 0 1 4 4M9 12v.01M12 14v.01M9 17v.01M12 19v.01"/>',
+ mirror:'<ellipse cx="12" cy="11" rx="6" ry="8"/><path d="M12 19v3M9 22h6"/>',
+ net:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M4 14h16M9 4v16M14 4v16"/>',
+ acp:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M9 5v14M15 5v14"/>',
+ auto:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M8 12H5m11 0h3"/>',
+ build:'<path d="M6 21V4h12v17M10 8h4M10 12h4M10 16h4"/>'
+};
+const S=[
+ ["Domal sliding window","Windows","win","Smooth sliding aluminium windows that save space and let in light."],
+ ["Sliding door system","Doors","door","Sliding doors for rooms, balconies and wardrobes with a quiet glide."],
+ ["Normal aluminium partition","Partitions","part","Simple aluminium partitions to divide an office or room quickly."],
+ ["Normal door aluminium partition","Partitions","door","Aluminium partitions with a fitted door for cabins and shops."],
+ ["Fall ceiling","Interiors","ceil","Neat false ceilings that hide wiring and give a finished look."],
+ ["SS railing, with or without glass","Railings","rail","Strong stainless steel railings for stairs and balconies."],
+ ["Frameless balcony glass railing","Railings","rail","Clean, open glass railing with no heavy frame blocking the view."],
+ ["Glass partition","Partitions","part","Clear or frosted glass walls that keep a space bright and separate."],
+ ["Glass door, openable or sliding","Doors","door","Toughened glass doors that swing open or slide, to your choice."],
+ ["Shower cubicle, framed or seamless","Bathroom","shower","Bathroom glass enclosures in framed or frameless style."],
+ ["Cupboard doors with slim frame","Interiors","door","Slim aluminium frame doors with glass for modern cupboards."],
+ ["Mirrors with LED, without LED, backlit","Mirrors","mirror","Wall and bathroom mirrors, plain or with soft built-in light."],
+ ["Mirror glass in any shape","Mirrors","mirror","Round, oval, arch or any custom shape cut to your design."],
+ ["UPVC doors and windows","Windows","win","Durable UPVC that keeps out dust, noise and rain."],
+ ["ACP works","Interiors","acp","Aluminium composite panels for shop fronts and building faces."],
+ ["Mosquito net, foldable or sliding","Windows","net","Nets for windows and doors that fold or slide away when not needed."],
+ ["Telescopic doors, aluminium and glass","Doors","door","Multi-panel doors that slide over each other for wide openings."],
+ ["Automatic glass doors","Doors","auto","Sensor doors that open as you walk up, for shops and offices."],
+ ["Structural glazing","Building","build","Glass fixed across a building face for a smooth, modern look."]
+];
+const cats=["All",...new Set(S.map(s=>s[1]))];
+const chips=document.getElementById("chips"),grid=document.getElementById("grid"),sv=document.getElementById("sv");
+let cur="All";
+function draw(){
+  grid.innerHTML=S.filter(s=>cur==="All"||s[1]===cur).map(s=>`<article class="card glass"><svg viewBox="0 0 24 24" aria-hidden="true">${I[s[2]]}</svg><h3>${s[0]}</h3><p>${s[3]}</p><button data-quote="${s[0]}">Ask for a quote</button></article>`).join("");
+  chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-cat="${c}">${c}</button>`).join("");
+}
+chips.addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(c){cur=c.dataset.cat;draw();}});
+sv.innerHTML='<option value="Not sure, please advise">Not sure, please advise</option>'+S.map(s=>`<option>${s[0]}</option>`).join("");
+draw();
+const dlg=document.getElementById("dlg"),err=document.getElementById("err");
+function open(s){
+  document.getElementById("formWrap").style.display="";document.getElementById("ok").classList.remove("show");err.textContent="";
+  if(s)sv.value=s;
+  dlg.showModal();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-quote]");if(b)open(b.dataset.quote);});
+document.getElementById("close").onclick=document.getElementById("done").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+document.getElementById("send").onclick=()=>{
+  const n=nm.value.trim(),p=ph.value.trim(),m=ms.value.trim();
+  if(!n||!p||!m){err.textContent="Please add your name, phone number and requirement.";return;}
+  const body=`Name: ${n}\nPhone: ${p}\nEmail: ${em.value.trim()||"-"}\nService: ${sv.value}\n\nRequirement:\n${m}`;
+  location.href=`mailto:${TO}?subject=${encodeURIComponent("Quote request: "+sv.value)}&body=${encodeURIComponent(body)}`;
+  document.getElementById("mailShow").textContent=TO;
+  document.getElementById("formWrap").style.display="none";document.getElementById("ok").classList.add("show");
+};
+</script>
 </body>
 </html>
